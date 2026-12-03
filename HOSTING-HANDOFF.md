@@ -34,3 +34,7 @@ Do not upload these files directly into public_html and expect the backend to wo
 - Vinext Cloudflare deployment: https://github.com/cloudflare/vinext
 
 The original private Sites deployment is independent of this repository; no live DNS or customer data was changed during handoff.
+
+## Deploy through GitHub Actions
+
+The repository now includes .github/workflows/deploy.yml. After creating the Cloudflare D1 database and R2 bucket above, open GitHub Settings > Environments > production. Add secrets CLOUDFLARE_API_TOKEN (restricted to the target Cloudflare account with Workers Scripts edit, D1 edit and R2 edit permissions) and CLOUDFLARE_ACCOUNT_ID. Add environment variables CLOUDFLARE_DATABASE_ID and PUBLIC_SITE_URL. Configure owner/SMS secrets directly on the Cloudflare Worker as above. In GitHub Actions, choose Deploy complete website > Run workflow. The workflow installs, validates, tests, migrates the database and deploys the complete application. No GitHub Pages export is used. Run the workflow again for future deployments.
