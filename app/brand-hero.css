@@ -1,0 +1,208 @@
+/* Selected hero: existing cabin photography and the original VERTRA identity. */
+.brand-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 142px 24px 124px;
+  overflow: hidden;
+  color: #f4f1e8;
+  background: #100d08;
+}
+.brand-hero-background {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.brand-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, #0004, #0003 35%, #0005);
+}
+.brand-hero-content { width: 100%; text-align: center; }
+.vertra-website .brand-hero .brand-hero-content > p.brand-hero-tagline {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(26px, 2.65vw, 46px);
+  line-height: 1.2;
+  color: #f4f1e8;
+  margin: 0 0 clamp(32px, 5.8vh, 64px);
+  text-wrap: balance;
+}
+.vertra-website .brand-hero-wordmark {
+  width: min(43vw, 740px);
+  margin: 0 auto;
+  letter-spacing: 0;
+  line-height: 1;
+}
+.brand-hero-wordmark img { width: 100%; height: auto; }
+.vertra-website .brand-hero .brand-hero-content > p.brand-hero-purpose {
+  margin: clamp(32px, 6.8vh, 74px) 0 0;
+  font-size: clamp(16px, 1.6vw, 25px);
+  color: #f4f1e8;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.brand-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px 52px;
+  margin-top: clamp(22px, 3.6vh, 40px);
+}
+.brand-hero-actions a {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 6px 0 9px;
+  font-size: clamp(16px, 1.25vw, 20px);
+  line-height: 1.5;
+  color: #e5c477;
+  border-bottom: 1px solid currentColor;
+  transition: color .2s;
+}
+.brand-hero-actions a:hover { color: #fff0c4; }
+.brand-hero-footer {
+  position: absolute;
+  left: 3.5%;
+  right: 3.5%;
+  bottom: 28px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #f4f1e8;
+}
+.brand-hero-footer > span:last-child { text-align: right; margin-right: 64px; }
+.brand-hero-footer a { display: grid; place-items: center; min-width: 44px; min-height: 44px; }
+.vertra-website .site-header-home {
+  margin-bottom: -88px;
+  background: transparent;
+  border-bottom-color: transparent;
+  transition: background .2s, border-color .2s;
+}
+.vertra-website .site-header-home.is-scrolled,
+.vertra-website .site-header-home.is-menu-open {
+  background: #0a0a0af5;
+  border-bottom-color: #ffffff26;
+}
+@media (min-width: 1101px) {
+  .site-header-home:not(.is-scrolled) .site-logo,
+  .site-header-home:not(.is-scrolled) .nav-actions { visibility: hidden; }
+  .site-header-home .desktop-variable-nav {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+  }
+}
+@media (max-width: 1100px) {
+  .brand-hero { min-height: max(720px, 100svh); }
+  .vertra-website .brand-hero-wordmark { width: min(62vw, 650px); }
+}
+@media (max-width: 640px) {
+  .brand-hero { min-height: max(700px, 100svh); padding: 128px 24px 156px; }
+  .vertra-website .brand-hero-wordmark { width: min(86vw, 480px); }
+  .vertra-website .brand-hero .brand-hero-content > p.brand-hero-tagline { font-size: clamp(26px, 6.5vw, 34px); margin-bottom: 40px; }
+  .vertra-website .brand-hero .brand-hero-content > p.brand-hero-purpose { margin: 42px auto 0; max-width: 280px; font-size: 17px; }
+  .brand-hero-actions { gap: 16px 28px; margin-top: 26px; }
+  .brand-hero-actions a { font-size: 15px; gap: 8px; }
+  .brand-hero-actions svg { width: 17px; }
+  .brand-hero-footer { left: 24px; right: 24px; bottom: 90px; grid-template-columns: 1fr auto; font-size: 12px; }
+  .brand-hero-footer > span:last-child { display: none; }
+  .site-header-home .nav-actions .nav-call,
+  .site-header-home .nav-actions .nav-quote { display: none; }
+}
+
+
+/* Keep the collapsed desktop contact tab in the page's outer gutter. */
+.quick-contact-desktop { position: fixed; right: 0; bottom: 24px; z-index: 80; }
+.quick-contact-toggle {
+  display: grid; place-items: center; width: 44px; min-height: 52px; padding: 10px 8px;
+  border: 1px solid #a6caad; border-right: 0; border-radius: 10px 0 0 10px;
+  color: #082c17; background: #50df88; box-shadow: 0 3px 16px #0003;
+}
+.quick-contact-toggle:hover { background: #7bedaa; }
+.quick-contact-toggle svg { width: 25px; height: 25px; }
+.quick-contact-options {
+  position: absolute; right: 54px; bottom: 0; width: 238px; max-width: calc(100vw - 78px);
+  display: grid; gap: 10px; padding: 18px; border: 1px solid #9b7d42; border-radius: 8px;
+  background: #151410; box-shadow: 0 5px 30px #0008;
+}
+.quick-contact-options[hidden] { display: none; }
+.quick-contact-options > p { margin: 0 0 4px; color: #f4f1e8; font-size: 16px; }
+.quick-contact-options a,.quick-contact-mobile a {
+  display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px;
+  padding: 10px 16px; border-radius: 4px; font-size: 15px; font-weight: 600; line-height: 1.4;
+}
+.quick-contact-options .quick-contact-call { background: #f4f1e8; color: #242722; }
+.quick-contact-options .quick-contact-whatsapp { background: #25d366; color: #082c17; }
+.quick-contact-options a:hover { filter: brightness(1.1); }
+.quick-contact-options .quick-contact-details { padding: 8px; color: #e5c477; font-size: 14px; font-weight: 400; text-decoration: underline; text-underline-offset: 4px; }
+.quick-contact-options svg,.quick-contact-mobile svg { flex: none; }
+.quick-contact-mobile { display: none; }
+.vertra-website:has(.is-fullscreen) .quick-contact-desktop,
+.vertra-website:has(.is-fullscreen) .quick-contact-mobile { display: none; }
+
+.contact-page { padding-bottom: 72px; }
+.contact-page .contact-page-heading { padding-block: 64px 40px; text-align: left; }
+.contact-page-heading > p { max-width: 650px; margin-top: 24px; color: var(--muted); }
+.contact-methods { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+.contact-method {
+  display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 32px;
+  border: 1px solid #ffffff30; background: #151515;
+}
+.contact-method > svg { color: #d7bb83; margin-bottom: 22px; }
+.vertra-website .contact-method h2 { font-size: clamp(28px,3vw,40px); margin: 0 0 18px; }
+.contact-method p { color: var(--muted); max-width: 440px; margin: 0 0 20px; }
+.contact-method address { font-style: normal; margin-bottom: 16px; font-size: 16px; line-height: 1.7; }
+.contact-primary {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 50px;
+  padding: 12px 18px; background: #eeeae0; color: #242722; border: 1px solid #eeeae0; font-size: 16px;
+}
+.contact-primary:hover { background: #fff; }
+.contact-method .contact-whatsapp-link { background: #25d366; color: #082c17; border-color: #25d366; }
+.contact-method .contact-whatsapp-link:hover { background: #50e489; }
+.contact-secondary {
+  display: inline-flex; align-items: center; min-height: 44px; padding-block: 10px;
+  text-decoration: underline; text-underline-offset: 5px; font-size: 16px; overflow-wrap: anywhere;
+}
+.contact-method .contact-primary + .contact-secondary { margin-top: 8px; }
+
+@media (max-width: 760px) {
+  body.vertra-website { padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
+  .quick-contact-desktop { display: none; }
+  .quick-contact-mobile {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
+    display: flex; align-items: stretch; background: #10100f; border-top: 1px solid #ffffff26;
+    padding: 0 16px env(safe-area-inset-bottom, 0px);
+  }
+  .quick-contact-mobile a {
+    flex: 1; min-height: 66px; padding: 12px; border: 0; border-radius: 0; font-size: 14px;
+    letter-spacing: .05em; color: #f4f1e8;
+  }
+  .quick-contact-mobile .quick-contact-whatsapp { color: #84dea2; }
+  .quick-contact-mobile .quick-contact-call { border-right: 1px solid #ffffff20; }
+  .quick-contact-mobile a:hover { background: #ffffff0a; }
+  .vertra-website .compare-tray { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  .brand-hero { padding-bottom: 156px; }
+  .brand-hero-footer { bottom: 90px; }
+  .contact-page { padding-bottom: 44px; }
+  .contact-page .contact-page-heading { padding-block: 40px 30px; }
+  .contact-methods { grid-template-columns: 1fr; gap: 18px; }
+  .contact-method { padding: 24px; }
+  .contact-method > svg { margin-bottom: 18px; }
+  .contact-method .contact-primary { width: 100%; font-size: 15px; padding-inline: 12px; }
+}

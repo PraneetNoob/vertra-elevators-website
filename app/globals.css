@@ -1,0 +1,9 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./site.css";
+
+@theme inline {
+  --color-foreground: var(--ink);
+  --color-muted-foreground: var(--muted);
+}

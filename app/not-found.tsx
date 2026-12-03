@@ -1,0 +1,2 @@
+import {PageIntro} from './website-ui';
+export default function NotFound(){return <main><PageIntro eyebrow="LET’S FIND YOUR WAY" title="This floor isn’t here."><p>The page may have moved. Explore the cabin collection or return to Vertra’s home page.</p><div className="inline" style={{justifyContent:'center',marginTop:30}}><a className="gold-button" href="/">Return home</a><a className="outline-button" href="/collections">Explore the collection</a></div></PageIntro></main>}

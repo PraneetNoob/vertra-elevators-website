@@ -1,0 +1,36 @@
+.root {
+  position: relative;
+  display: inline-grid;
+  vertical-align: middle;
+  white-space: pre;
+  font-family: "Manrope Variable", Manrope, sans-serif;
+}
+.accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.sizer, .letters { grid-area: 1 / 1; }
+.sizer { visibility: hidden; font-variation-settings: var(--font-to); }
+.sizer > span, .letter { display: inline-block; }
+.letters { justify-self: center; }
+.letter {
+  font-variation-settings: var(--font-from);
+  transition-property: font-variation-settings;
+  transition-duration: 280ms;
+  transition-timing-function: ease;
+}
+.root:focus-within .letter,
+:global(a:focus-visible) .root .letter,
+:global(a[aria-current="page"]) .root .letter {
+  font-variation-settings: var(--font-to);
+}
+@media (hover: hover) and (pointer: fine) {
+  .root:hover .letter, :global(a:hover) .root .letter { font-variation-settings: var(--font-to); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .letter { transition: none !important; }
+}

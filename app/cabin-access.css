@@ -1,0 +1,14 @@
+.cabin-access-dialog{position:fixed;inset:0;margin:auto;width:min(520px,calc(100vw - 32px));max-height:calc(100svh - 48px);padding:42px 32px 32px;overflow:auto;background:#151612;color:#f4f1e8;border:1px solid #82704b;border-radius:4px;box-shadow:0 24px 100px #0009}
+.studio-page .rotating-collection{display:block;scroll-margin-top:110px}
+.studio-page .rotating-card-visual{background:#0a0a0a}
+.studio-page .rotating-card-visual video{mix-blend-mode:lighten}
+.studio-page .rotating-card{color:#f4f1e8}
+.studio-page .card-index{font-size:12px;color:#d0c6aa;letter-spacing:.04em}
+.cabin-access-dialog::backdrop{background:#000b;backdrop-filter:blur(7px)}
+.cabin-access-dialog .access-close{position:absolute;right:12px;top:12px;width:44px;height:44px;padding:10px;border:0;color:#f4f1e8}
+.access-icon{color:#c8a45d;margin-bottom:20px}.vertra-website .cabin-access-dialog h2{font-size:38px;margin:0 0 18px}.cabin-access-dialog p{margin:0 0 24px;color:#d3d0c6}
+.cabin-access-dialog fieldset{border:0;margin:0;padding:0;min-width:0}.cabin-access-dialog label{display:block;margin-bottom:20px}.cabin-access-dialog input:not([type=checkbox]){margin-top:8px;width:100%;min-height:50px}
+.access-phone{display:flex;align-items:center;gap:10px}.access-phone>span{padding-top:8px;color:#d3d0c6}.access-phone input{min-width:0}.cabin-access-dialog .access-consent{display:flex;gap:12px;font-size:14px;line-height:1.65}.access-consent input{flex:none;margin-top:3px}.access-consent a{text-decoration:underline;text-underline-offset:3px}
+.cabin-access-dialog .access-submit{width:100%;justify-content:center;margin-top:4px}.access-code-actions{display:flex;justify-content:space-between;gap:12px;margin-top:16px}.access-code-actions button{border:0;padding:8px 0;min-height:44px;font-size:14px;color:#e3c787}
+.access-unavailable>.quiet-link{display:block;margin:20px auto 0;border:0;padding:4px}.access-unavailable>.gold-button{width:100%;justify-content:center}.collection-access-note{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 24px;border:1px solid #ffffff26;background:#141610;margin-top:0;margin-bottom:24px}.collection-access-note p{margin:0}.collection-access-note button{white-space:nowrap}
+@media(max-width:640px){.cabin-access-dialog{padding:42px 24px 26px}.collection-access-note{display:block;padding:20px}.collection-access-note button{margin-top:14px}.vertra-website .cabin-access-dialog h2{font-size:34px}}

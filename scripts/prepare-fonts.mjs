@@ -1,0 +1,6 @@
+import { mkdir,writeFile } from 'node:fs/promises';
+await mkdir('public/fonts',{recursive:true});
+const fonts=[['inter','https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-400-normal.woff2'],['inter-medium','https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-500-normal.woff2'],['inter-semibold','https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-600-normal.woff2'],['cormorant','https://cdn.jsdelivr.net/fontsource/fonts/cormorant-garamond@latest/latin-400-normal.woff2'],['cormorant-italic','https://cdn.jsdelivr.net/fontsource/fonts/cormorant-garamond@latest/latin-400-italic.woff2']];
+for(const [name,url] of fonts){const r=await fetch(url);if(!r.ok)throw Error('Font download failed: '+r.status);await writeFile('public/fonts/'+name+'.woff2',Buffer.from(await r.arrayBuffer()));}
+await writeFile('public/fonts/fonts.css',fonts.map(([name])=>`@font-face{font-family:'${name.startsWith('inter')?'Inter':'Cormorant Garamond'}';font-style:${name.endsWith('italic')?'italic':'normal'};font-weight:${name.endsWith('semibold')?600:name.endsWith('medium')?500:400};font-display:swap;src:url('/fonts/${name}.woff2') format('woff2')}`).join('\n'));
+console.log('Prepared self-hosted open-source fonts (SIL Open Font License).');

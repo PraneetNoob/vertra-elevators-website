@@ -1,0 +1,25 @@
+.home-about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 7vw, 112px);
+  padding: 88px var(--home-pad);
+  background: #151a15;
+  color: #f4f1e8;
+}
+.home-about .eyebrow { margin-bottom: 20px; }
+.home-about h2 { margin-bottom: 24px; }
+.home-about p:not(.eyebrow) { color: #d0d5c6; max-width: 540px; margin: 0 0 20px; }
+.home-about .quiet-link { margin-top: 8px; }
+.home-about-facts { align-self: center; margin: 0; }
+.home-about-facts > div { border-top: 1px solid #ffffff30; padding: 22px 0; }
+.home-about-facts dt { color: #bec8b7; font-size: 14px; margin-bottom: 7px; }
+.home-about-facts dd { margin: 0; font-size: 18px; line-height: 1.55; }
+.about-contact-line { display: flex; flex-wrap: wrap; gap: 16px 24px; margin-top: 24px; }
+.about-location { padding: 32px; background: #151a15; border: 1px solid #ffffff30; }
+.about-location h2 { margin-bottom: 20px; }
+.about-location address { font-style: normal; margin-bottom: 20px; font-size: 16px; line-height: 1.7; }
+@media (max-width: 700px) {
+  .home-about { grid-template-columns: 1fr; padding-top: 56px; padding-bottom: 56px; gap: 32px; }
+  .home-about-facts > div { padding: 18px 0; }
+  .about-location { padding: 24px; }
+}

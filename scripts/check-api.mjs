@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const base='http://127.0.0.1:5184';
+const details={requestId:crypto.randomUUID(),name:'Catalogue test customer',phone:'0000000000',email:'test@example.invalid',address:'Synthetic test address, not a real property',city:'Test city',stops:3,stage:'Planning',look:'ivory-atelier',ceiling:'Match this design',entrance:'Full glass',controls:'Black glass',handrail:'Rear handrail',drive:'Let Vertra recommend',priorities:['Design & finish'],notes:'LOCAL TEST ONLY',shaft:{width:1600,depth:1700,confirmed:true,basis:'Clear internal dimensions',source:'Entered manually',page:null,evidence:''},consent:true,website:''};
+const form=(d=details,plan=fs.readFileSync('outputs/test-plan.pdf'))=>{const f=new FormData();f.set('details',JSON.stringify(d));f.set('plan',new File([plan],'test-plan.pdf',{type:'application/pdf'}));return f};
+const post=(f,origin=base)=>fetch(base+'/api/enquiries',{method:'POST',headers:{Origin:origin},body:f});
+let r=await fetch(base+'/api/manage');assert.equal(r.status,403,'anonymous inbox access denied');
+r=await fetch(base+'/api/plan/'+crypto.randomUUID());assert.equal(r.status,403,'anonymous plan access denied');
+r=await post(form(), 'https://other.example');assert.equal(r.status,403,'cross-origin write denied');
+r=await post(form({...details,consent:false}));assert.equal(r.status,400,'consent required');
+r=await post(form({...details,shaft:{...details.shaft,confirmed:false}}));assert.equal(r.status,400,'unconfirmed dimensions denied');
+r=await post(form(details,Buffer.from('not a PDF')));assert.equal(r.status,400,'spoofed PDF signature denied');
+r=await post(form());const saved=await r.json();assert.equal(r.status,201,JSON.stringify(saved));assert.match(saved.reference,/^VH-/);
+r=await post(form());assert.equal(r.status,200,'retry returns existing reference');assert.equal((await r.json()).reference,saved.reference,'retry does not duplicate submission');
+const unknown={...details,requestId:crypto.randomUUID(),shaft:{width:null,depth:null,confirmed:false,basis:'Needs Vertra measurement',source:'Not known',page:null,evidence:''}};
+r=await post(form(unknown));assert.equal(r.status,201,'unknown dimensions allowed as a measurement request');
+console.log('Passed 9 API checks: private inbox/files, origin, consent, shaft confirmation, file signature, persistence, idempotency and measurement fallback.');
