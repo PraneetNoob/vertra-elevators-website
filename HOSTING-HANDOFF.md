@@ -44,3 +44,5 @@ The initial Cloudflare deployment binds the new vertra-contacts D1 database. Exi
 ## Number capture and email notifications
 
 OTP has been removed. A mobile number and contact consent are required to customize; name is optional. Leads are saved to D1 before FormSubmit is called. Notifications go to LEAD_NOTIFICATION_EMAIL, falling back to ADMIN_EMAIL. Activate FormSubmit using the email it sends to the recipient. No SMS provider or SMS credentials are needed. The browser session remembers contact capture only to avoid repeatedly showing the form; it does not verify the phone or grant owner access. Email delivery failure does not block customization after the lead is safely saved, and notification acceptance/failure is recorded in the private lead details.
+
+LEAD_NOTIFICATION_EMAIL accepts up to two comma-separated recipient addresses. Each address must activate FormSubmit once. There is no SMS delivery or paid email account configured. The site sends notifications independently to both addresses and records accepted/requested counts privately.
