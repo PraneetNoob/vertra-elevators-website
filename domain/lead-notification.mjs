@@ -1,0 +1,5 @@
+/** Server-only delivery. The recipient is configured by the owner, never by the form. */
+export async function notifyCabinLead(recipient,lead,send=fetch){
+ if(typeof recipient!=='string'||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipient))return {accepted:false};
+ try{const response=await send('https://formsubmit.co/ajax/'+encodeURIComponent(recipient),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json',Origin:lead.origin,Referer:lead.origin+'/collections'},body:JSON.stringify({_subject:'Vertra — new cabin enquiry: '+lead.phone,_template:'table',_captcha:'false',_url:lead.origin+'/collections',Name:lead.name||'Not provided','Mobile number':lead.phone,Cabin:lead.cabin,Reference:lead.reference,'Consent received':lead.createdAt,Website:lead.origin,'Customer inbox':lead.origin+'/manage'}),signal:AbortSignal.timeout(8000)});if(!response.ok)return {accepted:false};const data=await response.json();return {accepted:data.success===true||data.success==='true'}}catch{return {accepted:false}}
+}

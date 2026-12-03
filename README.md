@@ -12,6 +12,6 @@ The straightforward migration is Cloudflare Workers hosting with the domain regi
 
 Node 22.13 or later. Run npm ci, npm run check and npm test. For standalone hosting use npm run build:handoff, following the hosting guide first.
 
-No credentials, existing customer contacts, real database files or private attachments are included. Current content includes the latest callback form and designer-curated order of all 42 cabins. OTP requires your own Twilio Verify account and secrets.
+No credentials, existing customer contacts, real database files or private attachments are included. Current content includes the latest callback form and designer-curated order of all 42 cabins. Customers share a number without OTP to customize; lead notifications use FormSubmit and require one-time recipient activation.
 
 This public repository is for the Vertra team handoff. No open-source license is granted to proprietary branding, website content or assets. Individual dependency/font licenses remain applicable.
