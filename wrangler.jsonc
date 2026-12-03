@@ -9,14 +9,9 @@
     {
       "binding": "DB",
       "database_name": "vertra-contacts",
-      "database_id": "00000000-0000-4000-8000-000000000000",
+      "database_id": "2b5b5f54-768b-480a-a79b-536cf77146fe",
       "migrations_dir": "drizzle"
     }
   ],
-  "r2_buckets": [
-    {
-      "binding": "BUCKET",
-      "bucket_name": "vertra-files"
-    }
-  ]
+  "workers_dev": true
 }
