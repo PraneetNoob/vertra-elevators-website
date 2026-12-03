@@ -1,7 +1,7 @@
 import type {Metadata} from 'next';
 import {companyFacts} from '../domain/website-content';
 
-const fallbackOrigin='https://vertra-elevators.praneetsriram.chatgpt.site';
+const fallbackOrigin='https://vertra-elevators.praneetsriram.workers.dev';
 
 /** One origin setting for a future custom domain or Node hosting migration. */
 export function siteOrigin(configured?:string):string {

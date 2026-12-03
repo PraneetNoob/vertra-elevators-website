@@ -13,5 +13,8 @@
       "migrations_dir": "drizzle"
     }
   ],
-  "workers_dev": true
+  "workers_dev": true,
+  "vars": {
+    "PUBLIC_SITE_URL": "https://vertra-elevators.praneetsriram.workers.dev"
+  }
 }
